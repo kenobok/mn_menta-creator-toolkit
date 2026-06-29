@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Privacy Policy — Menta Creator Toolkit | Menta Netmedia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #1a1a1a;
+    --gold: #c9a84c;
+    --gold-light: #e8c96e;
+    --gold-dim: rgba(201,168,76,0.12);
+    --white: #f5f0e8;
+    --muted: #888;
+    --accent: #e05c2a;
+    --border: rgba(201,168,76,0.2);
+    --green: #4caf7d;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 60px;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* HERO STRIP */
+  .page-hero {
+    margin-top: 0px;
+    padding: 80px 60px 60px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-hero::before {
+    content: 'PRIVACY';
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(6rem, 14vw, 14rem);
+    color: rgba(201,168,76,0.04);
+    letter-spacing: 8px;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .hero-label {
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .page-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+
+  .page-title em { font-style: italic; color: var(--gold); }
+
+  .page-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+
+  .meta-item {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .meta-item strong {
+    color: var(--white);
+    display: block;
+    font-size: 0.78rem;
+    margin-bottom: 2px;
+  }
+
+  /* SUMMARY BANNER */
+  .summary-banner {
+    margin: 48px 60px 0;
+    background: rgba(76, 175, 125, 0.06);
+    border: 1px solid rgba(76,175,125,0.25);
+    border-left: 4px solid var(--green);
+    padding: 32px 40px;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .summary-icon { font-size: 2rem; flex-shrink: 0; margin-top: 2px; }
+
+  .summary-text h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+
+  .summary-text p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* LAYOUT */
+  .content-wrap {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 0;
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 60px;
+    align-items: start;
+  }
+
+  /* SIDEBAR TOC */
+  .toc {
+    position: sticky;
+    top: 100px;
+    padding-right: 40px;
+  }
+
+  .toc-title {
+    font-size: 0.62rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .toc-list { list-style: none; }
+
+  .toc-list li { margin-bottom: 4px; }
+
+  .toc-list a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    line-height: 1.9;
+    display: block;
+    padding: 4px 0 4px 12px;
+    border-left: 1px solid transparent;
+    transition: color 0.3s, border-color 0.3s;
+  }
+
+  .toc-list a:hover {
+    color: var(--gold);
+    border-left-color: var(--gold);
+  }
+
+  /* POLICY BODY */
+  .policy-body { min-width: 0; }
+
+  .policy-section {
+    margin-bottom: 56px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .policy-section:last-child {
+    border-bottom: none;
+  }
+
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    color: var(--gold);
+    font-style: italic;
+    margin-bottom: 8px;
+  }
+
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  .policy-text {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.9;
+    margin-bottom: 16px;
+  }
+
+  .policy-text:last-child { margin-bottom: 0; }
+
+  /* HIGHLIGHT BOXES */
+  .highlight-box {
+    background: var(--gold-dim);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    padding: 20px 24px;
+    margin: 24px 0;
+    font-size: 0.85rem;
+    color: var(--white);
+    line-height: 1.75;
+  }
+
+  /* CHECK LIST */
+  .check-list {
+    list-style: none;
+    margin: 20px 0;
+  }
+
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .check-list li::before {
+    content: '✓';
+    color: var(--green);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* CROSS LIST */
+  .cross-list {
+    list-style: none;
+    margin: 20px 0;
+  }
+
+  .cross-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .cross-list li::before {
+    content: '✗';
+    color: var(--accent);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* PERMISSION TABLE */
+  .perm-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 0.83rem;
+  }
+
+  .perm-table th {
+    text-align: left;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 500;
+  }
+
+  .perm-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(201,168,76,0.07);
+    color: var(--muted);
+    vertical-align: top;
+  }
+
+  .perm-table tr:last-child td { border-bottom: none; }
+
+  .perm-table td:first-child { color: var(--white); font-weight: 400; }
+
+  .tag-none {
+    display: inline-block;
+    background: rgba(76,175,125,0.12);
+    color: var(--green);
+    font-size: 0.68rem;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border: 1px solid rgba(76,175,125,0.25);
+  }
+
+  /* CONTACT BOX */
+  .contact-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 36px 40px;
+    margin-top: 24px;
+  }
+
+  .contact-box h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .contact-box p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 20px;
+    line-height: 1.7;
+  }
+
+  .contact-box a {
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: border-color 0.3s;
+  }
+
+  .contact-box a:hover { border-color: var(--gold); }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 80px;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    color: var(--gold);
+  }
+
+  .footer-logo span { color: var(--muted); }
+
+  .footer-copy { font-size: 0.72rem; color: var(--muted); }
+
+  .footer-links { display: flex; gap: 24px; list-style: none; }
+
+  .footer-links a {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  /* RESPONSIVE */
+  @media (max-width: 800px) {
+    nav { padding: 20px 24px; }
+    .page-hero { padding: 60px 24px 40px; }
+    .summary-banner { margin: 32px 24px 0; padding: 24px; }
+    .content-wrap { grid-template-columns: 1fr; padding: 0 24px; }
+    .toc { display: none; }
+    footer { padding: 30px 24px; flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="hero-label">Legal</div>
+  <h1 class="page-title">Privacy <em>Policy</em></h1>
+  <p style="color:var(--muted);font-size:0.88rem;max-width:520px;line-height:1.7;">
+    This policy applies to the <strong style="color:var(--white)">Menta Creator Toolkit</strong> Android application, developed and published by Menta Netmedia Limited.
+  </p>
+  <div class="page-meta">
+    <div class="meta-item"><strong>Effective Date</strong> Upon App Release</div>
+    <div class="meta-item"><strong>Developer</strong> Menta Netmedia</div>
+    <div class="meta-item"><strong>Platform</strong> Android (Google Play Store)</div>
+    <div class="meta-item"><strong>App Type</strong> Fully Offline</div>
+  </div>
+</div>
+
+<!-- SUMMARY BANNER -->
+<div class="summary-banner">
+  <div class="summary-icon">🔒</div>
+  <div class="summary-text">
+    <h3>The Short Version: We collect absolutely nothing.</h3>
+    <p>
+      Menta Creator Toolkit is a 100% offline app. It does not collect, store, transmit, or share any personal data whatsoever.
+      It requires no internet connection and requests no device permissions. Everything stays on your device, under your full control.
+    </p>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content-wrap">
+
+  <!-- TOC -->
+  <aside class="toc">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li><a href="#overview">1. Overview</a></li>
+      <li><a href="#data">2. Data We Collect</a></li>
+      <li><a href="#permissions">3. App Permissions</a></li>
+      <li><a href="#storage">4. Local Storage</a></li>
+      <li><a href="#third-party">5. Third-Party Services</a></li>
+      <li><a href="#children">6. Children's Privacy</a></li>
+      <li><a href="#changes">7. Policy Changes</a></li>
+      <li><a href="#contact">8. Contact Us</a></li>
+    </ul>
+  </aside>
+
+  <!-- POLICY BODY -->
+  <main class="policy-body">
+
+    <div class="policy-section" id="overview">
+      <div class="section-num">01</div>
+      <h2 class="section-heading">Overview</h2>
+      <p class="policy-text">
+        Menta Netmedia  ("we", "our", or "us") built the Menta Creator Toolkit as a free, offline Android application. This Privacy Policy is intended to inform users ("you") about our data practices — specifically, that we have none.
+      </p>
+      <p class="policy-text">
+        This app was intentionally designed to function entirely without an internet connection and without accessing any sensitive device resources. Your use of this app is completely private by design.
+      </p>
+      <div class="highlight-box">
+        <strong>Design Principle:</strong> Privacy is not an afterthought — it is the foundation of how this app was built. We will never introduce data collection, advertising SDKs, analytics, or tracking into this application.
+      </div>
+    </div>
+
+    <div class="policy-section" id="data">
+      <div class="section-num">02</div>
+      <h2 class="section-heading">Data We Collect</h2>
+      <p class="policy-text">We do not collect any data. This is a complete list of what we do <em>not</em> collect:</p>
+      <ul class="cross-list">
+        <li>Personal information (name, email, phone number, age)</li>
+        <li>Location data (GPS, IP-based, or otherwise)</li>
+        <li>Device identifiers (IMEI, advertising ID, Android ID)</li>
+        <li>Usage analytics or behavioural data</li>
+        <li>Crash reports or diagnostic logs sent externally</li>
+        <li>Any information you type or create inside the app</li>
+        <li>Contacts, photos, files, or any other device content</li>
+      </ul>
+      <p class="policy-text">
+        Content you create within the app (such as calendar entries or notes) is stored only on your device's internal storage and is never transmitted anywhere.
+      </p>
+    </div>
+
+    <div class="policy-section" id="permissions">
+      <div class="section-num">03</div>
+      <h2 class="section-heading">App Permissions</h2>
+      <p class="policy-text">
+        Menta Creator Toolkit requests <strong style="color:var(--white)">zero Android permissions</strong>. When you install the app, you will not be asked to grant access to any device feature or resource.
+      </p>
+
+      <table class="perm-table">
+        <thead>
+          <tr>
+            <th>Permission</th>
+            <th>Status</th>
+            <th>Reason</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Internet / Network Access</td>
+            <td><span class="tag-none">NOT REQUESTED</span></td>
+            <td>App is fully offline; no network calls are made</td>
+          </tr>
+          <tr>
+            <td>Camera</td>
+            <td><span class="tag-none">NOT REQUESTED</span></td>
+            <td>No image capture features in the app</td>
+          </tr>
+          <tr>
+            <td>Microphone</td>
+            <td><span class="tag-none">NOT REQUESTED</span></td>
+            <td>No audio features in the app</td>
+          </tr>
+          <tr>
+            <td>Contacts</td>
+            <td><span class="tag-none">NOT REQUESTED</span></td>
+            <td>No social or sharing features</td>
+          </tr>
+          <tr>
+            <td>Location</td>
+            <td><span class="tag-none">NOT REQUESTED</span></td>
+            <td>No location-based features</td>
+          </tr>
+          <tr>
+            <td>Storage (Read/Write)</td>
+            <td><span class="tag-none">NOT REQUESTED</span></td>
+            <td>App uses internal app-private storage (no permission required on Android 10+)</td>
+          </tr>
+          <tr>
+            <td>Phone / Device ID</td>
+            <td><span class="tag-none">NOT REQUESTED</span></td>
+            <td>No device identification needed</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="policy-text">
+        You can verify this independently by checking the app's permissions in your device Settings → Apps → Menta Creator Toolkit → Permissions.
+      </p>
+    </div>
+
+    <div class="policy-section" id="storage">
+      <div class="section-num">04</div>
+      <h2 class="section-heading">Local Storage</h2>
+      <p class="policy-text">
+        Some features of the app (such as the Content Calendar) save data locally on your device using Android's internal app storage. This data:
+      </p>
+      <ul class="check-list">
+        <li>Is stored only on your device — never uploaded, synced, or transmitted</li>
+        <li>Is accessible only by the Menta Creator Toolkit app</li>
+        <li>Is automatically deleted if you uninstall the app</li>
+        <li>Is fully under your control at all times</li>
+      </ul>
+      <p class="policy-text">
+        We have no ability to access, view, or retrieve anything stored locally on your device. That data belongs entirely to you.
+      </p>
+    </div>
+
+    <div class="policy-section" id="third-party">
+      <div class="section-num">05</div>
+      <h2 class="section-heading">Third-Party Services</h2>
+      <p class="policy-text">
+        Menta Creator Toolkit does not integrate any third-party SDKs, libraries, or services that collect data. Specifically:
+      </p>
+      <ul class="cross-list">
+        <li>No advertising networks (AdMob, Meta Audience Network, etc.)</li>
+        <li>No analytics platforms (Firebase Analytics, Mixpanel, etc.)</li>
+        <li>No crash reporting services (Crashlytics, Sentry, etc.)</li>
+        <li>No social media SDKs or login integrations</li>
+        <li>No cloud storage or sync services</li>
+      </ul>
+      <p class="policy-text">
+        The only external interaction is through the Google Play Store itself, which governs its own data practices independently. Please refer to Google's Privacy Policy for details on how the Play Store handles your data.
+      </p>
+    </div>
+
+    <div class="policy-section" id="children">
+      <div class="section-num">06</div>
+      <h2 class="section-heading">Children's Privacy</h2>
+      <p class="policy-text">
+        Menta Creator Toolkit is suitable for users of all ages. Because the app collects no personal information whatsoever, it is safe for children to use and fully compliant with the Children's Online Privacy Protection Act (COPPA) and similar regulations.
+      </p>
+      <p class="policy-text">
+        We do not knowingly or unknowingly collect data from children or any other demographic, as no data collection mechanism exists in the app.
+      </p>
+    </div>
+
+    <div class="policy-section" id="changes">
+      <div class="section-num">07</div>
+      <h2 class="section-heading">Changes to This Policy</h2>
+      <p class="policy-text">
+        We may update this Privacy Policy from time to time. Any changes will be reflected on this page with an updated effective date, and will also be noted in the app's Play Store listing under "What's New."
+      </p>
+      <div class="highlight-box">
+        <strong>Our commitment:</strong> We will never introduce data collection, analytics, or advertising into this app without publishing a clearly updated Privacy Policy and notifying users through the Play Store update notes.
+      </div>
+      <p class="policy-text">
+        Your continued use of the app after any changes constitutes acceptance of the updated policy. We encourage you to review this page periodically.
+      </p>
+    </div>
+
+    <div class="policy-section" id="contact">
+      <div class="section-num">08</div>
+      <h2 class="section-heading">Contact Us</h2>
+      <p class="policy-text">
+        If you have any questions, concerns, or feedback about this Privacy Policy or the Menta Creator Toolkit app, please reach out to us.
+      </p>
+      <div class="contact-box">
+        <h4>Menta Netmedia </h4>
+        <p>We aim to respond to all enquiries within 2–3 business days.</p>
+        <a href="mailto:support@mentanetmedia.digital">support@mentanetmedia.digital</a>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MENTA <span>NETMEDIA LIMITED</span></div>
+  <p class="footer-copy">© 2026 Menta Netmedia Limited. All rights reserved.</p>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#app">App</a></li>
+    <li><a href="mailto:support@mentanetmedia.digital">Email Us</a></li>
+  </ul>
+</footer>
+
+</body>
+</html>
